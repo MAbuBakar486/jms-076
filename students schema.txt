@@ -1,0 +1,179 @@
+/teachers/{teacherId}
+├── profile (doc fields)
+├── students
+│    └── {studentId}
+│         ├── attendance
+│         ├── fees
+│         └── records
+├── teacher_attendance / clock_logs
+├── lectures
+├── leave_requests
+
+Teacher:-
+{
+  "teacherId": "T1",
+  "name": "Hafiz Muhammad",
+  "email": "hafizbakar1248@gmail.com",
+  "phone": "03001234567",
+  "pic": "https://image-link",
+
+  "role": "teacher",       // teacher | admin
+  "isActive": true,
+
+  "joiningDate": "2026-02-01",
+  "createdAt": "2026-02-05T06:31:58Z"
+}
+
+------------------------
+
+Student:-
+{
+  "studentId": "S101",
+  "teacherId": "T1",
+
+  "studentName": "Ahmed Khan",
+  "studentPic": "https://image-link",
+
+  "regNo": "R101",
+  "admissionNumber": "ADM123",
+  "studentClass": "10th",
+  "academicYear": "2026-2027",
+
+  "fatherName": "Ali Khan",
+  "phone": "03001234567",
+  "address": "Street XYZ, City ABC",
+
+  "dateOfAdmission": "2026-02-01",
+  "isActive": true,
+
+  "createdAt": "2026-02-05T09:20:00Z"
+}
+
+
+-------------------
+
+(Inside Student) StudentAttendance:-
+{
+  "date": "2026-02-05",
+  "status": "present",     // present | absent | leave
+  "arrivalTime": "08:10",
+  "departureTime": "10:19",
+  "remarks": "Late arrival"
+}
+
+------
+
+Student fee:-
+{
+  "month": "2026-02",
+  "amount": 1500,
+  "status": "paid",        // paid | unpaid | partial
+  "paidOn": "2026-02-03",
+  "paymentMethod": "cash", // cash | online | bank
+  "remarks": "On time",
+  "createdAt": "2026-02-01"
+}
+
+-----
+
+records:-
+{
+  "type": "discipline",    // discipline | achievement | note
+  "title": "Absent without notice",
+  "description": "Missed math class",
+  "severity": "medium",    // low | medium | high
+  "date": "2026-02-02",
+  "createdBy": "teacher"
+}
+
+---------------------------------
+
+Clock-logs:-
+{
+  "date": "2026-02-05",
+  "clockIn": "08:02",
+  "clockOut": "14:30",
+  "status": "present",     // present | absent | leave
+  "remarks": ""
+}
+
+-----------------------------------
+
+lectures:-
+{
+  "subject": "Mathematics",
+  "class": "10th",
+  "totalLectures": 20,
+  "completedLectures": 12,
+  "startDate": "2026-02-01",
+  "endDate": "2026-04-30",
+  "createdAt": "2026-02-01"
+}
+
+------------------------------------
+
+leaverequests:-
+{
+  "from": "2026-02-10",
+  "to": "2026-02-12",
+  "reason": "Personal",
+  "status": "pending",     // pending | approved | rejected
+  "approvedBy": "adminId",
+  "createdAt": "2026-02-04"
+}
+
+
+
+
+--------------------------------------------
+--------------------------------------------
+
+Now;-
+i am showing monthly overview with progress !!!
+But i want to shows by dynamically
+
+/// 📅 MONTHLY OVERVIEW
+                _glassCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: const [
+                      Text(
+                        'February Overview',
+                        style: TextStyle(color: Colors.white),
+                      ),
+                      SizedBox(height: 8),
+                      LinearProgressIndicator(
+                        value: 0.32,
+                        backgroundColor: Colors.white12,
+                        color: Colors.greenAccent,
+                      ),
+                      SizedBox(height: 6),
+                      Text(
+                        '36 / 112 lectures delivered',
+                        style: TextStyle(color: Colors.white54, fontSize: 12),
+                      ),
+                    ],
+                  ),
+                ),
+
+and
+/// 🔹 GLASS CARD
+  Widget _glassCard({required Widget child}) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        gradient: LinearGradient(
+          colors: [
+            Colors.white.withOpacity(0.08),
+            Colors.white.withOpacity(0.02),
+          ],
+        ),
+        border: Border.all(color: Colors.white10),
+      ),
+      child: child,
+    );
+  }
+
+
+keep in mind,  i will use _glassCard for monthly progress, tota lecture progress , late arrival progress so make changes accordingly !!!

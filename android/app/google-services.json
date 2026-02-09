@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "357806761282",
+    "project_id": "jms-jaranwala076",
+    "storage_bucket": "jms-jaranwala076.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:357806761282:android:371cc01fb7989798ec94db",
+        "android_client_info": {
+          "package_name": "com.fastgen.saifiapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCcqJ8oXe74SSXsMOC40E4GUUhFlZ8oImM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
